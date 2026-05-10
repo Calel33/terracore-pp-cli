@@ -45,6 +45,7 @@ Do not activate this CLI for requests that require creating, updating, deleting,
 - `terracore-pp-cli wp-json list-cities` — List property cities
 - `terracore-pp-cli wp-json list-properties` — List estate properties with optional filters
 - `terracore-pp-cli wp-json list-property-photos` — Get property photos
+  - **Working with images:** `--agent` (compact) hides image URLs. Add `--select id,title,source_url,guid,media_details` to get actual photo URLs and all available sizes.
 - `terracore-pp-cli wp-json list-states` — List states/counties
 
 
