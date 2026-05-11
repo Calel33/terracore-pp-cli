@@ -16,14 +16,24 @@ metadata:
 
 ## Prerequisites: Install the CLI
 
-This skill drives the `terracore-pp-cli` binary. **You must verify the CLI is installed before invoking any command from this skill.** If it is missing, install it first:
+This skill drives the `terracore-pp-cli` binary. **You must verify the CLI is installed before invoking any command from this skill.** Resolve in this order:
 
-1. Install via the Printing Press installer:
+1. Prefer repo-local binary when available:
+   - `C:\Users\user1\Desktop\Belize-chat\terracore\terracore-pp-cli.exe`
+2. Else use `terracore-pp-cli` from `$PATH`
+3. If neither exists, install it:
+
    ```bash
    npx -y @mvanhorn/printing-press install terracore --cli-only
    ```
-2. Verify: `terracore-pp-cli --version`
-3. Ensure `$GOPATH/bin` (or `$HOME/go/bin`) is on `$PATH`.
+
+If install lookup fails, use the repo-local binary path above instead of blocking.
+
+Verify:
+   ```bash
+   terracore-pp-cli --version
+   ```
+Ensure `$GOPATH/bin` (or `$HOME/go/bin`) is on `$PATH` when using global installs.
 
 If the `npx` install fails before this CLI has a public-library category, install Node or use the category-specific Go fallback after publish.
 
@@ -37,15 +47,19 @@ Do not activate this CLI for requests that require creating, updating, deleting,
 
 ## Command Reference
 
-**wp-json** — Manage wp json
+Key flags: `--specs` (scrapes HTML for price/beds/baths), `--search`, `--property-action-category`, `--property-category`, `--property-city`, `--property-area`, `--property-county-state`, `--property-status`, `--orderby`, `--parent` (filter photos by property ID), `--all`, `--per-page`.
 
-- `terracore-pp-cli wp-json get-property` — Get full property details
-- `terracore-pp-cli wp-json list-areas` — List property areas
-- `terracore-pp-cli wp-json list-categories` — List property categories
-- `terracore-pp-cli wp-json list-cities` — List property cities
-- `terracore-pp-cli wp-json list-properties` — List estate properties with optional filters
-- `terracore-pp-cli wp-json list-property-photos` — Get property photos
-- `terracore-pp-cli wp-json list-states` — List states/counties
+- `wp-json get-property <id> [--specs]` — Full details; `--specs` scrapes HTML for price/beds/baths not in API
+- `wp-json list-properties [--search] [--property-action-category] [--property-category] [--property-city] [--property-area] [--property-county-state] [--property-status] [--orderby] [--all]` — List/filter properties
+- `wp-json list-property-photos [--parent <property_id>] [--all] [--per-page]` — Property photos (use `--select id,source_url` for URLs)
+- `wp-json list-areas` / `list-categories` / `list-cities` / `list-states` — Reference data
+- `sync [--since] [--resources] [--full]` — Sync API to local SQLite
+- `workflow archive [--full]` / `workflow status` — Full archive & sync status
+- `doctor [--fail-on]` — Check CLI health
+- `import [--input] [--dry-run]` — Import from JSONL
+- `profile save/list/show/delete/use` — Named flag sets
+- `which "<query>"` — Find command by capability
+- `feedback "message"` / `feedback list` — Record local feedback
 
 
 ### Finding the right command
@@ -163,11 +177,13 @@ Verify: `claude mcp list`
 
 ## Direct Use
 
-1. Check if installed: `which terracore-pp-cli`
-   If not found, offer to install (see Prerequisites at the top of this skill).
+1. Resolve CLI path in this order:
+   - `C:\Users\user1\Desktop\Belize-chat\terracore\terracore-pp-cli.exe`
+   - `which terracore-pp-cli`
+   If neither exists, offer install (see Prerequisites).
 2. Match the user query to the best command from the Unique Capabilities and Command Reference above.
 3. Execute with the `--agent` flag:
    ```bash
-   terracore-pp-cli <command> [subcommand] [args] --agent
+   <resolved-cli-path> <command> [subcommand] [args] --agent
    ```
-4. If ambiguous, drill into subcommand help: `terracore-pp-cli <command> --help`.
+4. If ambiguous, drill into subcommand help: `<resolved-cli-path> <command> --help`.

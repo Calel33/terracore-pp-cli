@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "applied_at": "2026-05-10",
+  "base_run_id": null,
+  "base_printing_press_version": null,
+  "patches": [
+    {
+      "id": "specs-enrichment",
+      "summary": "Add --specs flag to get-property for HTML-extracted property specs.",
+      "reason": "WordPress REST API does not expose price, beds, baths, sqft, etc. as structured fields — these are only in the rendered HTML via the WP Residence theme.",
+      "files": [
+        "internal/cli/wp-json_get-property.go",
+        "internal/cli/wp-json_get-property_specs.go"
+      ]
+    }
+  ]
+}
